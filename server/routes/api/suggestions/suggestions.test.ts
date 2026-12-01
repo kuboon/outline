@@ -121,7 +121,8 @@ describe("#suggestions.mention", () => {
   });
 
   it("should return the other sections when a section is too slow", async () => {
-    const user = await buildUser();
+    // Non-admins only see users they share a group with, so use an admin here.
+    const user = await buildAdmin();
     const other = await buildUser({ teamId: user.teamId, name: "Elizabeth" });
     const spy = vi
       .spyOn(SearchProviderManager.getProvider(), "searchTitlesForUser")

@@ -708,6 +708,7 @@ describe("#users.list with emailDisplay none", () => {
     const team = await buildTeamWithoutEmails();
     const member = await buildUser({ teamId: team.id, name: "John Smith" });
     const other = await buildUser({ teamId: team.id, name: "Jane Doe" });
+    await shareGroup(member, other);
 
     const res = await server.post("/api/users.list", member, {
       body: { query: "jane" },
