@@ -1,5 +1,6 @@
 import { EmailDisplay, TeamPreference } from "@shared/types";
 import {
+  buildAdmin,
   buildGroup,
   buildGroupUser,
   buildGuestUser,
@@ -13,7 +14,8 @@ const server = getTestServer();
 
 describe("#suggestions.mention", () => {
   it("should return users and groups in the team", async () => {
-    const user = await buildUser();
+    // Non-admins only see users they share a group with, so use an admin here.
+    const user = await buildAdmin();
     const other = await buildUser({ teamId: user.teamId, name: "Elizabeth" });
     const group = await buildGroup({ teamId: user.teamId, name: "Elephants" });
 
@@ -30,7 +32,8 @@ describe("#suggestions.mention", () => {
   });
 
   it("should return users in the same group first", async () => {
-    const user = await buildUser();
+    // Non-admins only see users they share a group with, so use an admin here.
+    const user = await buildAdmin();
     const other = await buildUser({ teamId: user.teamId, name: "Anna" });
     const teammate = await buildUser({ teamId: user.teamId, name: "Zoe" });
     const group = await buildGroup({ teamId: user.teamId });
@@ -118,7 +121,8 @@ describe("#suggestions.mention", () => {
   });
 
   it("should return the other sections when a section is too slow", async () => {
-    const user = await buildUser();
+    // Non-admins only see users they share a group with, so use an admin here.
+    const user = await buildAdmin();
     const other = await buildUser({ teamId: user.teamId, name: "Elizabeth" });
     const spy = vi
       .spyOn(SearchProviderManager.getProvider(), "searchTitlesForUser")
